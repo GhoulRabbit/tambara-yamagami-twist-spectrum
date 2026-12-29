@@ -1,0 +1,23 @@
+r =  1   groups =   1   signed classes =      2   indices 1
+r =  2   groups =   2   signed classes =      8   indices 1 2
+r =  3   groups =   3   signed classes =     12   indices 1 2
+r =  4   groups =   5   signed classes =     32   indices 1 2
+r =  5   groups =   7   signed classes =     44   indices 1 2
+r =  6   groups =  11   signed classes =     94   indices 1 2
+r =  7   groups =  15   signed classes =    134   indices 1 2
+r =  8   groups =  22   signed classes =    256   indices 1 2 5
+r =  9   groups =  30   signed classes =    368   indices 1 2 5
+r = 10   groups =  42   signed classes =    638   indices 1 2 5 6
+r = 11   groups =  56   signed classes =    910   indices 1 2 5 6
+r = 12   groups =  77   signed classes =   1504   indices 1 2 5 6
+r = 13   groups = 101   signed classes =   2116   indices 1 2 5 6
+r = 14   groups = 135   signed classes =   3330   indices 1 2 5 6
+r = 15   groups = 176   signed classes =   4662   indices 1 2 3 6 7
+r = 16   groups = 231   signed classes =   7090   indices 1 2 3 6 7
+r = 17   groups = 297   signed classes =   9822   indices 1 2 3 6 7
+r = 18   groups = 385   signed classes =  14530   indices 1 2 3 6 7 10
+r = 19   groups = 490   signed classes =  19958   indices 1 2 3 6 7 10
+r = 20   groups = 627   signed classes =  28858   indices 1 2 3 4 7 8 11
+Signed isometry classes tested: 94368
+Lower-bound examples tested: 552
+Every selected list separates the classes and all stated supports agree.

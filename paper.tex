@@ -1,0 +1,931 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={Tambara--Yamagami categories from the twist spectrum of the center},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\TY}{\operatorname{TY}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+Tambara--Yamagami categories from the\\twist spectrum of the center\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove the even-order conjecture of Turaev and Vainerman that
+closed three-manifold state sums distinguish all Tambara--Yamagami
+categories. The twist spectrum of the Drinfeld center alone determines
+the group, bicharacter and sign. For a known order \(n=\prod_p p^{r_p}\),
+we determine the optimal order of growth of the number of traces of
+powers of the twist needed for reconstruction. Allowing each power to
+depend on earlier traces gives \(\Theta(1+\sum_p\sqrt{r_p})\) tests.
+We give the exact minimum for fixed lists at every prime power.
+At \(p^r\) it is \(1+\lfloor r/2\rfloor\) for odd \(p\) and
+\(7r/20+O(1)\) for \(p=2\).
+The traces are Turaev--Viro values on torus bundles. At the prime two
+the key is to separate torsion counts and two different Gauss sums
+in a single trace.
+
+\section{The reconstruction problem}
+
+Turaev and Vainerman proved that for an abelian group of odd order
+the numerical state sums of a Tambara--Yamagami category on all
+closed oriented three-manifolds determine its defining data.
+Immediately after \cite[Corollary 0.2]{TVa} they conjectured the
+corresponding statement for even order. Their proof uses lens spaces.
+Basak and Johnson \cite[Theorem 6.3 and the subsequent example]{BJ}
+extended the lens space result to all orders having a nontrivial odd
+factor and exhibited two inequivalent categories of group order
+\(64\) agreeing on every \(L(k,1)\). Their
+Theorem~1.1 also gives a complete invariant using two sequences of
+higher Frobenius--Schur indicators summed over the simples of the
+input category, once with and once without dimension weights.
+The lens spaces supply the weighted sequence. The unweighted
+indicator sum on the input differs from the twist trace on the
+center that we use below.
+
+We use torus bundles. The distinction is the weight of a simple
+object of the center in the sum over twists. In a lens space
+calculation the weight is the square of its dimension, up to an
+overall factor. In a torus bundle it is one. We show that the latter
+choice alone gives a complete invariant for the entire family.
+
+Write \(\C=\TY(A,\chi,\nu)\), where \(A\) is a finite abelian group
+written additively, \(\chi:A\times A\to S^1\) is a nondegenerate
+symmetric bicharacter, and \(\nu\in\{1,-1\}\). The parameter in the
+associator convention of \cite{TY} is \(\nu/\sqrt n\), where
+\(n=|A|\). Use the canonical positive spherical structure.
+Tensor equivalence is exactly isometry of the bicharacter pairs
+and equality of the signs \cite{TY}. Let \(T\) be the diagonal
+matrix of twists of the simples of \(\Z(\C)\). Define
+\[
+ U(k)=\tr(T^k),\qquad
+ r_p=v_p(n),\qquad \Omega(n)=\sum_p r_p .
+\]
+Here \(v_p(n)\) is the exponent of the prime \(p\) in \(n\).
+In particular \(\Omega(1)=0\). Write \(h_p=\lfloor r_p/2\rfloor\).
+For the prime two we use the following sets of indices.
+Put \(S_0=S_1=\{1\}\). For \(r\ge2\) put
+\(L=\max\{2,\lfloor r/5\rfloor\}\), \(h=\lfloor r/2\rfloor\) and
+\[
+ S_r=\{1,\ldots,L\}\cup
+ \{s:L<s\le h+1,\ s-L\equiv 0\text{ or }3\pmod4\}.
+\]
+Thus after the initial interval the list omits two indices, takes
+two and repeats.
+
+\begin{theorem}\label{thm:main}
+The spectrum of \(T\), with multiplicities, determines
+\((A,\chi,\nu)\) up to isometry. More precisely, \(U(0)\)
+determines \(n\), after which it suffices to know \(U(k)\) for
+\begin{equation}\label{eq:list}
+ \{2^s:s\in S_{r_2}\}
+ \ \cup\
+ \bigcup_{\substack{p\mid n\\ p\ {\rm odd}}}
+    \{16(n/p^{r_p})p^t:0\le t\le h_p\}.
+\end{equation}
+\end{theorem}
+
+Let \(M_k\) be the mapping torus of the \(k\)-th power of a Dehn
+twist along a nonseparating circle of the torus, taking the direction
+which acts by the ribbon twist. The Turaev--Viro and center
+Reshetikhin--Turaev invariants agree \cite[Theorem 11.1]{TVi}.
+The center has anomaly one. In the solid torus basis the stated
+mapping class acts diagonally by \(T^k\), so the trace axiom
+\cite{Tur} gives
+\[
+ \TV_{\C}(M_k)=U(k).
+\]
+Reversing the direction throughout replaces the traces by their
+complex conjugates. Thus Theorem~\ref{thm:main} gives the claimed
+reconstruction from at most \(2+\Omega(n)\) closed three-manifolds,
+all torus bundles. Indeed the count including \(M_0\) is at most
+\(1+|S_{r_2}|+\sum_{p\mid n,\,p\ {\rm odd}}(h_p+1)\), where
+\(|S_{r_2}|\le\max(1,r_2)\) and \(h_p+1\le r_p\) at each odd
+prime divisor. In particular it proves the conjecture with the
+same state-sum normalization as in \cite{TVa}.
+
+We count exact evaluations of \(U(k)\), allowing arbitrary integer
+exponents. For known \(n\) let \(F(n)\) be the minimum length of
+a list fixed in advance that separates all inputs of order \(n\).
+Let \(A_{\rm ad}(n)\) be the minimum worst-case number of evaluations in a
+deterministic procedure that may choose the next exponent in response
+to previous values.
+
+\begin{theorem}\label{thm:lower}
+For \(r\ge1\) and \(p\) an odd prime,
+\[
+ F(p^r)=1+\lfloor r/2\rfloor .
+\]
+An optimal list consists of \(2\) and the powers \(p^t\) for
+\(1\le t\le\lfloor r/2\rfloor\).
+At the prime two, the exponents \(2^s\) for \(s\in S_r\) are
+optimal. More explicitly, \(F(2)=1\) and for \(r\ge2\), with
+\(N=h+1-L\),
+\[
+ F(2^r)=L+2\lfloor N/4\rfloor+\mathbf 1_{\{N\equiv3\pmod4\}}
+       =\frac{7r}{20}+O(1).
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:adaptive}
+Uniformly over positive integers \(n\),
+\[
+ A_{\rm ad}(n)=\Theta\left(1+\sum_{p\mid n}\sqrt{r_p}\right)
+\]
+with absolute implied constants.
+\end{theorem}
+
+For instance at order \(2^r\) the number of necessary tests drops
+from linear to square-root order when the tests can depend on earlier
+answers. This gain comes from locating the occupied cyclic orders
+before asking for the isometry invariants. The bounds concern powers of
+one torus twist. They impose no restriction on the computation between
+evaluations.
+
+\section{Trace identities for the center}
+
+For \(k\ge1\) put
+\[
+ g(k)=|A[k]|,\quad A[k]=\{a\in A:ka=0\},\qquad
+ Q(k)=\sum_{a\in A}\chi(a,a)^{-k}.
+\]
+Fix a homogeneous quadratic refinement \(q:A\to S^1\), so
+\(q(x+y)=q(x)q(y)\chi(x,y)\) and \(q(mx)=q(x)^{m^2}\).
+In particular \(q(x)^2=\chi(x,x)\).
+Such a refinement exists by the block decomposition
+\cite[Theorem 2.1 and Table 1]{BJ}. Put
+\[
+ \Gamma=n^{-1/2}\sum_{a\in A}q(a),\qquad
+ R=\dim_{\mathbb F_2} A[2].
+\]
+
+\begin{lemma}\label{lem:basic}
+We have \(\Gamma^4=(-1)^R\), \(\Gamma^8=1\), and
+\[
+ |Q(k)|^2\le n g(2k).
+\]
+For a group of odd order the inequality is an equality and the
+phase of \(Q(k)\) is a fourth root of unity. More generally, a
+homogeneous quadratic function on \(A\) with associated bilinear
+radical \(B\) has sum either zero or
+\(\sqrt{n|B|}\) times an eighth root of unity.
+\end{lemma}
+\begin{proof}
+The normalized quadratic Gauss sum is multiplicative on orthogonal
+sums. On a cyclic odd-primary block it is a fourth root of unity,
+on a cyclic two-primary block a primitive eighth root of unity,
+and on either indecomposable two-primary block of rank two a sign
+\cite[Lemma 3.2]{BJ}. Thus its fourth power is the stated parity.
+Expanding \(|Q(k)|^2\) and using the difference of the two
+summation variables gives
+\[
+ |Q(k)|^2
+ =\sum_{t\in A}\chi(t,t)^{-k}\sum_{a\in A}\chi(t,a)^{-2k}
+ =n\sum_{t\in A[2k]}\chi(t,t)^{-k}.
+\]
+For odd order \(A[2k]=A[k]\) and the summands are one. The
+quadratic function \(\chi(a,a)^{-k}\) then descends to a
+nondegenerate function on the odd group \(A/A[k]\), giving the
+phase assertion by the same Gauss sum evaluation. In general the
+function restricts to a character on the radical. A nontrivial
+character makes the sum vanish by translation. Otherwise the function
+descends to a nondegenerate quadratic function on \(A/B\), and its
+sum is multiplied by \(|B|\) on lifting to \(A\).
+\end{proof}
+
+The center data are given in \cite[Sec.~1.2]{TVa}. There are two
+twists \(\chi(a,a)^{-1}\) for each \(a\), one twist
+\(\chi(a,b)^{-1}\) for each unordered pair \(a\ne b\), and the two
+square roots of \(\nu\gamma(\mu)\) for each quadratic refinement
+\(\mu\) of \(\chi\), where
+\(\gamma(\mu)=n^{-1/2}\sum_a\mu(a)\).
+Here a refinement \(\mu\) need not be homogeneous.
+Let \(E(k)\) be the sum of the \(k\)-th powers in the last family.
+
+\begin{lemma}\label{lem:trace}
+The unweighted traces satisfy
+\begin{align}
+ U(0)&=(n^2+7n)/2,\label{eq:rank}\\
+ 2U(k)&=n g(k)+3Q(k)+2E(k)\quad(k\ge1),\label{eq:trace}\\
+ E(2l)&=2\nu^l\Gamma^l\sum_{a\in A}q(a)^{-l}.\label{eq:even}
+\end{align}
+In particular \(E(k)=0\) for odd \(k\),
+\(E(2)=2\nu\sqrt n\), and
+\begin{equation}\label{eq:recur}
+ 2U(4k)=n g(4k)+3Q(4k)+4\Gamma^{2k}Q(k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The three families have sizes \(2n,n(n-1)/2,2n\).
+For the middle one, the sum over all ordered pairs is
+\(\sum_{a,b}\chi(a,b)^{-k}=ng(k)\) by orthogonality. Subtract
+\(Q(k)\) and divide by two, then add \(2Q(k)\) from the first
+family. This proves \eqref{eq:trace}.
+Every refinement is uniquely \(q(\,\cdot\,)\chi(a,\,\cdot\,)\)
+by nondegeneracy. Translating the summation variable gives
+\(\gamma(\mu)=\Gamma/q(a)\). The two square roots cancel at odd
+powers and give \eqref{eq:even} at even powers. Use
+\(|\Gamma|=1\) at \(l=1\) and \(q(a)^2=\chi(a,a)\) at \(l=2k\).
+\end{proof}
+
+For comparison, weighting by squared dimensions \(1,4,n\) in the
+three families gives \(2ng(k)+nE(k)\). The term \(Q(k)\) disappears
+from that expression, which is the twist sum used for the lens
+spaces in \cite[Lemma 1.1]{TVa}. Its survival in
+\eqref{eq:trace} allows us to compare two scales in
+\eqref{eq:recur}. For instance \(U(1)\) immediately gives the
+diagonal sum \(Q(1)\), and \(4\mid k\) removes the Gauss phase
+from \eqref{eq:recur}.
+
+For a concrete comparison, the example following
+\cite[Theorem 6.3]{BJ} has groups
+\((\ZZ/2)^4\oplus\ZZ/4\) and
+\((\ZZ/2)^2\oplus(\ZZ/4)^2\), respectively, with signs
+\(-1,+1\). Each pairing has a diagonal cyclic block of order
+four with odd coefficient, whose contribution to \(Q(2)\)
+is \(\sum_{x\bmod4}(-1)^{x^2}=0\). The torsion counts are
+\(32\) and \(16\). Thus the single bundle \(M_2\) separates
+the pair by
+\[
+ U(2)=32\cdot32-16=1008,\qquad
+ U'(2)=32\cdot16+16=528.
+\]
+
+\section{Recovery of the odd primary pairings}
+
+Throughout the proof compare two categories with the data of
+Theorem~\ref{thm:main} equal, using primes for the second one.
+Equation \eqref{eq:rank} determines their common order \(n\).
+The primary decomposition of the group is orthogonal because the
+order of a pairing value divides the orders of both arguments.
+
+Fix an odd prime \(p\mid n\), write \(a=r_p\), and put \(m=n/p^a\).
+For any \(t\ge0\) the test \(k=16mp^t\) kills all primary groups
+except possibly the \(p\)-part. Multiplication by two permutes that
+part, giving \(Q(k/4)=Q(k)\). Lemma~\ref{lem:trace} becomes
+\begin{equation}\label{eq:odd}
+ 2U(k)=n g(k)+7Q(k),\qquad
+ Q(k)\in \sqrt{n g(k)}\,\{1,-1,i,-i\}.
+\end{equation}
+The Gauss assertion follows by factoring off the other primary
+groups, which contribute their common size \(m\).
+
+\begin{lemma}\label{lem:odd}
+Each test in \eqref{eq:odd} determines both \(g(k)\) and \(Q(k)\).
+The same holds if the coefficient \(7\) is replaced by \(3\).
+\end{lemma}
+\begin{proof}
+Assume \(g=g(k)<g'=g'(k)\). Their ratio \(g'/g\) is a power of \(p\).
+The two Gauss sums must differ by a nonzero rational number, so
+both are real by their four possible phases. If \(g'/g\) is an
+odd power of \(p\), exactly one of \(ng,ng'\) is a square,
+since both have the form \(m^2p^j\). The difference is then
+irrational. Otherwise \(g'\ge9g\). The case \(t=0\) has the
+prescribed count \(m\) on both sides, so \(t\ge1\) and \(g\ge3\).
+By \eqref{eq:odd},
+\[
+ n(g'-g)\le 7\sqrt n(\sqrt{g'}+\sqrt g).
+\]
+But \(\sqrt n(\sqrt{g'}-\sqrt g)\ge
+\sqrt{g'}(\sqrt{g'}-\sqrt g)\ge 6g\ge18\).
+This proves equality of the counts, and the sums then agree as well.
+\end{proof}
+
+Write \(m_j\) for the number of cyclic factors of order \(p^j\)
+and call \(j\) their length. Put \(h=\lfloor a/2\rfloor\).
+The counts divided by \(m\) are the sizes of the \(p^t\)-torsion
+subgroups of the \(p\)-part. Their base-\(p\) logarithms satisfy
+\begin{equation}\label{eq:profile}
+ b_t=\sum_j m_j\min(t,j),\qquad b_t-b_{t-1}=\sum_{j\ge t}m_j .
+\end{equation}
+The list gives \(b_0,\ldots,b_h\). If \(a-b_h>0\) there is a
+single factor of length \(J>h\), necessarily \(J=h+a-b_h\), since
+two such factors would cost more than \(a\). If \(a-b_h=0\)
+there is none. This determines the rest of the profile, and then
+every \(m_j\). The argument includes \(a=1,h=0\).
+
+We detail how the same sums recover the pairing. Diagonalize the
+odd-primary pairing into cyclic blocks as in \cite[Theorem 2.1]{BJ}.
+A block of order \(p^j\) has coefficient \(u\) prime to \(p\), with
+\(\chi(x,y)=\exp(2\pi i uxy/p^j)\). Write \(\delta_j\) for the
+product of the Legendre symbols of the coefficients at this order.
+In \(Q(16mp^t)\) a block of length \(j\le t\) contributes \(p^j\).
+For \(j>t\) it contributes \(p^t\) times the quadratic sum modulo
+\(p^{j-t}\) with coefficient \(-16mu\). The classical cyclic Gauss
+sum formula \cite[Lemma 3.2(a)]{BJ} shows that changing \(u\) from
+one to its specified value multiplies this sum by
+\((u/p)^{j-t}\). All sums are nonzero. Dividing by the answer with
+all coefficients one therefore gives
+\[
+ \prod_{\substack{j>t\\ j-t\ {\rm odd}}}\delta_j .
+\]
+Denote this product by \(D_t\). For \(1\le j\le h\) it gives
+\(\delta_j=D_{j-1}D_{j+1}\) if all products are known, with
+empty products set to one. For the shorter fixed list we first
+recover the determinant of the possible length \(J>h\). If
+\(J-h\) is odd it is \(D_h\). If \(J-h\) is even, then \(h\ge1\)
+and \(a-J\le h-1\), so there is no factor of length \(h\)
+and \(D_{h-1}=\delta_J\). Remove the contribution of this long
+factor. Descending from \(t=h-1\) to \(0\) then recovers the
+remaining determinants, since at \(t\) the shortest contributing
+length is \(t+1\).
+
+For completeness, on a fixed power \(p^j\) these determinant
+classes suffice. For units \(u,v\) one can solve
+\(u x^2+v y^2=1\) modulo \(p^j\). Modulo \(p\) the two sets of
+values \(ux^2\) and \(1-vy^2\) both have size \((p+1)/2\), so
+they meet. A nonzero coordinate has invertible derivative, giving
+lifts successively to all the stated powers. The two columns
+\((x,y)\), \((-vy,ux)\) give an orthogonal basis of norms \(1,uv\).
+Iteration leaves just the determinant on the last line, and a unit
+square modulo \(p\) lifts to a square modulo \(p^j\) by the same
+argument. This proves isometry at every odd prime.
+
+\section{Two-primary torsion counts and diagonal sums}
+
+Put \(r=r_2\), \(m=n/2^r\) and \(h=\lfloor r/2\rfloor\). Write
+\[
+ g_s=g(2^s),\quad b_s=\log_2 g_s,\quad Q_s=Q(2^s),\quad U_s=U(2^s).
+\]
+Here the subscript zero means exponent one. Let \(m_j\) count cyclic
+factors of length \(j\) in the two-primary subgroup \(A(2)\).
+Equation \eqref{eq:profile} applies to \(b_s\). The odd-primary
+factors in each \(Q_s\) are known and nonzero by Section~3.
+
+For example, at \(r=20\) we use only the indices
+\(1,2,3,4,7,8,11\). A trace at index \(7\) contains the two sums
+\(Q_7,Q_5\), and the next one contains \(Q_8,Q_6\). We will separate
+the two summands in each trace using the other trace's torsion
+count. This still leaves \(g_5,g_6\) unmeasured. A nonzero \(Q_4\)
+determines \(g_5\) by its magnitude. If it vanishes, a cyclic block
+of length five must be present. We show that two different counts
+at this first missing index would require total length at least
+\(25\).
+
+\subsection{Equations at neighboring indices}
+
+The low indices have a useful conjugation identity
+\[
+ \Gamma^2 Q_0=\overline{Q_0}.
+\]
+Indeed the left side is \(n^{-1}\sum_{x,y,z}q(x)q(y)q(z)^{-2}\).
+Put \(x=a+z,y=b+z\). Summation over \(z\) forces \(b=-a\) and
+leaves \(\sum_a q(a)^2\). Thus Lemma~\ref{lem:trace} gives
+\begin{align}
+ 2U_1&=ng_1+3Q_1+4\nu\sqrt n,\label{eq:one}\\
+ 2U_2&=ng_2+3Q_2+4\overline{Q_0},\label{eq:four}\\
+ 2U_3&=ng_3+3Q_3+4(-1)^R Q_1,\label{eq:eight}\\
+ 2U_t&=ng_t+3Q_t+4Q_{t-2}\quad(t\ge4).\label{eq:two}
+\end{align}
+In particular the trace at exponent one will never be needed.
+By Lemma~\ref{lem:basic} we can write
+\[
+ Q_j=\sqrt{ng_{j+1}}\,u_j,\qquad u_j\in\{0\}\cup\mu_8,
+\]
+where \(\mu_8\) is the set of eighth roots of unity.
+
+\begin{lemma}\label{lem:profile}
+The normalized two-primary factor
+\[
+ W_s=\frac{1}{\sqrt{2^r g_{s+1}}}
+       \sum_{x\in A(2)}\chi(x,x)^{-2^s}
+\]
+depends only on the parity of \(s\) on any interval containing no
+\(j-1\) with \(m_j>0\). It is zero precisely when the orthogonal
+decomposition has a rank-one cyclic block of length \(s+1\).
+In particular \(Q_s=0\) if \(m_{s+1}\) is odd.
+\end{lemma}
+\begin{proof}
+The normalization is multiplicative on orthogonal sums.
+On a cyclic block of length \(j\) with odd pairing coefficient \(u\),
+the factor is \(1\) if \(s\ge j\) and zero if \(s=j-1\).
+For \(s<j-1\), reduction modulo \(2^{j-s-1}\) gives the normalized
+sum for \(-ux^2/2^{j-s}\) on that cyclic group. With
+\(\zeta_8=\exp(2\pi i/8)\), this is
+\[
+ (-1)^{(j-s-1)(u^2-1)/8}\zeta_8^{-u}
+\]
+by \cite[Lemma 3.2(b)]{BJ}. A rank-two even block has diagonal
+\(2(ax^2+bxy+cy^2)/2^j\) in additive notation, with \(b\) odd.
+Its factor is one for \(s\ge j-1\) and for \(s<j-1\) is
+\((-1)^{ac(j-s-1)}\) by reduction to the same length and
+\cite[Lemma 3.2(c)]{BJ}. These are all the types of blocks.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+For \(t\ge4\) the trace \(U_t\) determines \(g_t\).
+If either \(g_{t-1}\) or \(g_{t+1}\) is known as well, it determines
+\(Q_t\) and \(Q_{t-2}\) separately.
+\end{lemma}
+\begin{proof}
+The error in approximating \(2U_t\) by \(ng_t\) is at most
+\(7n\) by \eqref{eq:two}. If two possible counts differ, the smaller
+is at least \(2^t\). Indeed it is strictly below \(2^r\), so its
+group has a factor of length greater than \(t\). The difference
+of the counts, both powers of two, is then at least \(16>14\).
+
+Suppose \(g_{t-1}\) is known. In the ring
+\(\mathcal R=\mathbb Z[\zeta_8,1/2]\), every nonzero difference
+of elements of \(\{0\}\cup\mu_8\) is a unit. For two distinct roots
+the difference is a root times \(1-\eta\) with \(\eta\) of order
+\(2,4\) or \(8\), of norm a power of two. Also
+\(\sqrt2=\zeta_8+\zeta_8^{-1}\) is a unit in \(\mathcal R\),
+whereas \(3\) is a nonunit. If two decompositions agree, then
+\[
+ 4\sqrt{g_{t-1}}(u_{t-2}-u'_{t-2})
+   =-3(\sqrt{g_{t+1}}u_t-\sqrt{g'_{t+1}}u'_t).
+\]
+The left side is zero or a unit and the right side belongs to
+\(3\mathcal R\). Thus \(Q_{t-2}\) agrees and so does \(Q_t\).
+This argument applies also to \eqref{eq:four} given \(g_1,g_2\).
+
+Suppose instead that \(g_{t+1}\) is known. Put
+\(a=b_{t+1}-b_t\), the number of factors longer than \(t\).
+If \(a=0\), the two-primary factor of \(Q_t\) is \(2^r\).
+Otherwise \(b_t-b_{t-1}\ge a\) for each group, so \eqref{eq:two}
+implies
+\[
+ 3\cdot 2^a |u_t-u'_t|\le8.
+\]
+If \(a\ge2\), any nonzero difference has magnitude at least
+\(\sqrt{2-\sqrt2}>2/3\), a contradiction. If \(a=1\), the unique
+long factor has length \(J=t+r-b_t\). For \(J=t+1\) both sums
+vanish. For \(J>t+1\) the two phases are a common odd-primary
+phase times primitive eighth roots by Lemma~\ref{lem:profile}.
+Distinct such phases are separated by at least \(\sqrt2\),
+again a contradiction.
+\end{proof}
+
+\subsection{The first two traces}
+
+\begin{lemma}\label{lem:low}
+The trace \(U_1\) determines \(g_1,Q_1,\nu\). With \(U_2\) it
+determines \(g_2,Q_0,Q_2\) as well. If \(U_3\) is also given,
+it determines \(g_3,Q_3\).
+\end{lemma}
+\begin{proof}
+Assume first that \(g_1<g'_1\). Write \(P=Q_1/\sqrt n\).
+Since \(g_2\le g_1^2\), we have \(|P|\le g_1\). Equation
+\eqref{eq:one} gives
+\begin{equation}\label{eq:small}
+ (g'_1-g_1)\sqrt n=3(P-P')+4(\nu-\nu').
+\end{equation}
+Here \(g'_1\ge2g_1\) and \(g_1\ge2\), so \(\sqrt n\le13\).
+Also \(\sqrt n\in\mathbb Q(\zeta_8)\cap\mathbb R=\mathbb Q(\sqrt2)\).
+Thus the odd part \(m\) of \(n\) is a square, say \(m=d^2\).
+The known odd-primary factor of \(Q_1\) is \(\epsilon d\) with
+\(\epsilon=\pm1\). Indeed at each odd prime the sum of the block
+lengths is even, so an even number of cyclic Gauss sums have
+odd length.
+
+For odd \(r\), squaring \eqref{eq:small} modulo \(3\mathcal R\)
+forces \(\nu=\nu'\). Otherwise the right square is \(1\) modulo
+three, whereas the left square is twice an integer square.
+Here \(3\mathcal R\cap\mathbb Z=3\mathbb Z\) by the integral basis
+\(1,\zeta_8,\zeta_8^2,\zeta_8^3\) before inverting two.
+Consequently \(\sqrt n\le9\). If \(d\ge3\) this gives \(r\le3\).
+If \(d=1\), reduction in \eqref{eq:small} gives
+\(3\mid g'_1-g_1\), so \(g'_1\ge4g_1\) and \(\sqrt n\le5\),
+again giving \(r\le3\). Only \(r=3\) allows different ranks.
+A cyclic group of order eight has nonreal two-primary sum at
+index one. The two other groups have sums \(0\) and \(8\) and
+counts \(4\) and \(8\), respectively. Equality in
+\eqref{eq:small} would require \(4\sqrt n=3\sqrt8\), impossible.
+
+For even \(r\) it remains to check \(r=2,4,6\). We give the short
+calculation. Put \(X=Q_1/(\epsilon d)\). The table lists the
+possible real values of \(X\) and the nonzero values of
+\(|\operatorname{Im} X|\). A dash means the set is empty.
+\[
+\begin{array}{cc|cc}
+ r & g_1 & X\text{ real} & |\operatorname{Im}X|>0\\ \hline
+ 2&2&0&-\\
+ 2&4&4&-\\
+ 4&2&-&4\sqrt2\\
+ 4&4&0,16&8\\
+ 4&8&0&-\\
+ 4&16&16&-\\
+ 6&2&-&8\sqrt2\\
+ 6&4&0,\ \pm32&16,32\\
+ 6&8&0&16\sqrt2
+\end{array}
+\]
+At \(r=6\), a difference of counts is at most \(6+8/\sqrt n=7\)
+by \eqref{eq:one}, so larger counts need not be listed.
+To obtain the table, length one contributes its size, length two
+gives zero on a cyclic block and its size on an even block.
+For the other lengths use Lemma~\ref{lem:profile}. For example,
+at \(r=6\) the rank-two partitions are \((5,1),(4,2),(3,3)\).
+They give imaginary magnitude \(16\), zero sum, and \(32\) times
+a fourth root, respectively. At rank three only \((4,1,1)\)
+can give a nonzero sum.
+
+The imaginary magnitudes separate the nonreal cases of different
+ranks. In the real cases compare
+\(2U_1/d=2^r d g_1+3\epsilon X+4\nu 2^{r/2}\).
+At \(r=2\) a collision would give \(8d=\pm12\) up to a multiple
+of \(16\). At \(r=4\) the closest two counts \(4,8\) would require
+\(64d\) to be a sum of an element of \(\{0,\pm48\}\) and one of
+\(\{0,\pm32\}\). The gap for \(8,16\) or \(4,16\) already exceeds
+the possible correction. At \(r=6\) the gap for \(4,8\) is
+\(256>96+64\). This proves \(g_1=g'_1\).
+Now \eqref{eq:small} forces the signs to agree modulo
+\(3\mathcal R\), hence to agree, and gives \(Q_1=Q'_1\).
+
+If \(Q_1\ne0\), its magnitude gives \(g_2\). Otherwise both
+groups have a cyclic block of length two. Unequal counts at index
+two would differ by at most \(14\) by \eqref{eq:four}. The smaller
+is a power of two at least \(2g_1\) and at most eight. Rank one
+already fixes the group at two. In rank two the smaller count
+would be eight, forcing lengths \(1,2\) in the presence of that
+block. These are the only two lengths possible in rank two with
+total length three. This proves \(g_2=g'_2\), so the first
+separation argument of Lemma~\ref{lem:local} gives \(Q_0,Q_2\).
+Finally \eqref{eq:eight} now allows a discrepancy of at most six
+in \(g_3\), whereas different counts would differ by at least
+eight. This also recovers \(Q_3\).
+\end{proof}
+
+
+\subsection{Recovery of the omitted torsion counts}
+
+\begin{lemma}\label{lem:gap}
+Suppose the orders and odd-primary data agree, as do
+\(Q_0,\ldots,Q_{h-1}\). If the first differing count \(g_t\)
+has \(3\le t\le h\), then \(r\ge5t\).
+\end{lemma}
+\begin{proof}
+Suppose \(r<5t\) and arrange that \(\Delta=b'_t-b_t>0\).
+Put \(c=b_t-b_{t-1}\) and \(D=r-b_t\). There are \(c\) factors
+of length at least \(t\) in the first group and \(c+\Delta\)
+in the second. Their total excess lengths over \(t\) are \(D\)
+and \(D-\Delta\), respectively. We have
+\(m_{t-1}-m'_{t-1}=\Delta\). If \(\Delta=1\), one of these
+multiplicities is odd, so \(Q_{t-2}=0\) on both sides and both
+multiplicities are positive by Lemma~\ref{lem:profile}.
+Thus \(m_{t-1}\ge2\) in all cases.
+
+The common sum \(Q_{t-1}\) must be zero, since otherwise its
+magnitude would give \(g_t\). There is therefore a cyclic block
+of length \(t\) on each side. As \(D\ge\Delta\ge1\), the first
+group also has a longer factor. In particular \(c\ge2\) and
+\[
+ r\ge 2(t-1)+ct+D .
+\]
+If \(c\ge3\), this forces \(D=1\). Then there is a unique factor
+of length \(J=t+1\) in the first group and none that long in the
+second, with \(J\le h\) since \(r\ge5t-1\).
+If \(c=2\), there is again a unique longer factor, now of length
+\(J=t+D\), and the second group has smaller total excess than
+\(D\). Here \(J\le r-3t+2\le r/2\), using \(r\le5t-1\)
+and \(t\ge3\). In either case the sum \(Q_{J-1}\) vanishes only
+in the first group, contrary to the hypothesis.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For \(r=0,1\) the two-primary group and pairing are unique, and
+\(U_1\) recovers the sign. Suppose \(r\ge2\). Lemma~\ref{lem:low}
+recovers \(g_1,g_2,Q_0,Q_1,Q_2\) and the sign. If \(3\in S_r\) it
+also recovers \(g_3,Q_3\). For every remaining selected index
+\(t\ge4\) we know \(g_t\) by Lemma~\ref{lem:local}.
+
+In the initial interval \(1\le t\le L\) each selected index
+\(t\ge4\) has its predecessor selected. Beyond it, indices come
+in consecutive pairs, except possibly for a last singleton
+\(t=h+1\). For that singleton at most one length exceeds \(t\),
+so \(b_{t+1}=\min\{r,b_t+1\}\). Thus each selected index
+\(t\ge4\) has at least one known neighboring count. By
+Lemma~\ref{lem:local} it gives both \(Q_t,Q_{t-2}\).
+Each \(s\) with \(L<s\le h-1\) has \(s\) or \(s+2\) selected.
+We now have \(Q_s\) for every \(0\le s<h\).
+
+If a count first differed at \(t\le h\), we would have \(t>L\)
+and hence \(5t>r\), contradicting Lemma~\ref{lem:gap}. This gives
+all counts through \(h\). As in Section~3, at most one factor has
+length \(J>h\), with \(J=h+r-b_h\) if it exists. Thus all
+multiplicities are known.
+
+It remains to recover \(W_s\) for \(s\ge h\). Without a long
+factor these values are one. With one, we have \(W_{J-1}=0\)
+and \(W_s=1\) for \(s\ge J\). If \(J=h+1\) this suffices.
+If \(J=h+2\), all remaining lengths are at most \(h-1\).
+At \(s=h-1\) the long factor gives \(W_{h-1}=\zeta_8^{-u}\)
+for its coefficient \(u\). This determines \(W_h\) by
+Lemma~\ref{lem:profile}. If \(J\ge h+3\), all remaining lengths
+are at most \(h-2\), with \(h\ge2\). Then \(W_{h-2},W_{h-1}\)
+determine all values through \(J-2\) by parity.
+
+Finally write \(\chi(x,y)=\exp(2\pi i b(x,y))\) on \(B=A(2)\)
+with \(b:B\times B\to\mathbb Q/\ZZ\). The numbers
+\[
+ \overline{W_{j-1}}=
+ \frac{\sum_{x\in B}\exp(2\pi i\,2^{j-1}b(x,x))}
+      {\sqrt{|B|\,|B[2^j]|}}\qquad(j\ge1)
+\]
+are exactly the Kawauchi--Kojima invariants in the multiplicative
+convention of \cite[Lemma 3.6]{BJ}, including zero when the
+characteristic element is nonzero. On a fixed finite abelian
+two-group these invariants determine the nonsingular symmetric
+pairing up to isometry \cite[Theorem 4.1]{KK}, as restated in
+\cite[Theorem 3.5]{BJ}. This identifies the last primary pairing.
+\end{proof}
+
+\section{Fixed lists for prime powers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower} for odd primes]
+Suppose \(n=p^r\), with \(p\) odd. At \(k=2\) we have
+\[
+ \frac{2U(2)-n}{\sqrt n}=3\omega+4\nu,
+ \qquad \omega=Q(2)/\sqrt n\in\{1,-1,i,-i\}.
+\]
+The two possible signs give disjoint sets since \(8>6\). This gives
+\(Q(2)\) and hence \(D_0\) of Section~3 by comparison with the
+all-ones pairing once the group is known. Indeed the ratio at
+valuation zero is independent of the prime-to-\(p\) coefficient.
+For \(1\le t\le\lfloor r/2\rfloor\) the test \(p^t\) gives
+\(ng(p^t)+3Q(p^t)\) after doubling. Lemma~\ref{lem:odd}
+and the truncated profile argument give the group and all the
+remaining products needed in Section~3. Hence the indicated list
+suffices.
+
+Conversely a separating list must contain a nonzero exponent of
+valuation zero. On the elementary abelian group of order \(p^r\) change one diagonal
+coefficient from one to a nonsquare and reverse \(\nu\).
+The normalized sum \(\Gamma\) changes sign, leaving
+\(\nu\Gamma\) unchanged. At exponents divisible by \(p\) the
+pairing contributions to \(Q(k)\) and, for even \(k\), to the
+sum in \eqref{eq:even} have become trivial. Thus all such traces
+agree despite the different signs.
+
+Fix \(1\le s\le\lfloor r/2\rfloor\).
+We construct two inputs of order \(p^r\) whose twist traces
+agree at every exponent of valuation different from \(s\).
+
+For \(s=1\), start with a cyclic group of order \(p^2\).
+For \(s\ge2\), start with the orthogonal sum of cyclic groups of
+orders \(p^{s-1}\) and \(p^{s+1}\). In both cases adjoin
+\(r-2s\) cyclic factors of order \(p\). Use diagonal coefficient
+one on all factors for the first pairing. For the second pairing
+change the coefficient on each starting factor to a fixed
+nonsquare modulo \(p\), leaving the additional factors unchanged.
+Take the same sign. The pairings are inequivalent: the determinant
+class at the largest cyclic order changes. Equivalently their
+diagonal sums at \(p^s\) differ by sign and are nonzero, as follows
+from the next calculation.
+
+For a cyclic block of order \(p^j\), the ratio of its new quadratic
+sum to the old one, at any nonzero exponent \(l\) of valuation \(t\),
+is
+\[
+ (-1)^{\max(j-t,0)}.
+\]
+This was the cyclic Gauss sum calculation of Section~3. It applies
+both to \(Q(l)\) and to \(\sum_x q(x)^{-l}\), since over an odd
+group the homogeneous refinement just divides the diagonal
+coefficient by two. For \(s=1\) the ratio for \(j=2\) is negative
+only at \(t=1\). For \(s\ge2\) the product of the ratios for
+\(j=s-1,s+1\) is negative only at \(t=s\).
+The ratio at \(t=0\) is one, so in particular the normalized Gauss
+sums \(\Gamma\) agree.
+
+For nonzero \(k\) with \(v_p(k)\ne s\), the diagonal sums \(Q(k)\) are equal. When
+\(k\) is even and nonzero, \(k/2\) has the same valuation because
+\(p\) is odd. Equation \eqref{eq:even} therefore gives equality
+of \(E(k)\) as well. The latter vanishes at odd exponents. The
+groups are identical, so \eqref{eq:trace} proves the claimed
+agreement, and \(U(0)\) is common by \eqref{eq:rank}. At the
+odd exponent \(p^s\) the change of sign in \(Q(p^s)\) does give
+different traces. Any fixed list separating all inputs must
+therefore include an exponent of valuation \(s\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower} at two]
+For \(n=2^r\), all center twists have order a power of two.
+This follows from the three families, using
+\(\gamma(\mu)=\Gamma/q(a)\) and \(q(a)^2=\chi(a,a)\).
+Thus if \(k\ne0\) has \(v_2(k)=s\), its trace is the Galois
+conjugate of \(U_s\) under the automorphism raising roots of
+two-power order to \(k/2^s\). We can count distinct indices
+\(s\) instead of exponents. Index \(1\) is mandatory since
+only it detects \(\nu\). This settles \(r=1\).
+
+Suppose \(r\ge2\). We give two types of necessary conditions
+on the set of indices. The first explains the cutoff \(r/5\)
+in the recovery argument.
+
+\smallskip\noindent
+\emph{Individual indices.}
+Every \(t\) with \(2\le t\le\lfloor r/5\rfloor\) is mandatory.
+Begin both groups with three common cyclic blocks of lengths
+\(t-1,t,t+1\), each with coefficient one. Adjoin two blocks
+with coefficients \(1,-1\), of lengths
+\[
+ (t-1,t+1)\quad\text{in the first group},\qquad
+ (t,t)\quad\text{in the second}.
+\]
+Use \(r-5t\) further common length-one blocks and the same sign.
+The profiles differ only at \(t\). All diagonal sums agree.
+Indeed the three common blocks force zero at \(t-2,t-1,t\).
+Below these indices the two added blocks have conjugate normalized
+phases by Lemma~\ref{lem:profile}, since their lengths have equal
+parity. The normalization is the same on both sides there, and
+above \(t\) both added blocks are trivial in the sum.
+The ranks agree, so \eqref{eq:one}--\eqref{eq:two} and the formula
+for \(U_0\) show that only \(U_t\) differs.
+
+\smallskip\noindent
+\emph{Pairs of indices.}
+For every \(0\le t\le h-1\), at least one of \(t,t+2\) must occur.
+For \(t=0\) and even \(r\), take a cyclic block of length two
+with coefficient \(1\) or \(-1\). For \(t=0\) and odd \(r\),
+take a cyclic block of length three with coefficient \(1\) or
+\(5\). Fill the remaining length in either case with common
+rank-two even blocks of length one. Only \(Q_0\) changes by
+Lemma~\ref{lem:profile}.
+
+For \(1\le t\le h-1\), take cyclic factors of lengths \(t,t+2\)
+and interchange their coefficients \(1,-1\). Adjoin \(r-2t-2\)
+common cyclic blocks of length one. In \(Q_s\) the two distinguished
+blocks have the same dependence on the coefficient when \(s<t-1\).
+At \(s=t-1,t+1\) one vanishes. At \(s\ge t+2\) both are trivial.
+At \(s=t\) the longer block contributes a positive multiple of
+\(1-i\) or \(1+i\), with all other blocks trivial. Thus only \(Q_t\)
+changes. In both constructions the groups and the signs are the
+same. The differing diagonal sums rule out isometry. The formulas
+for the traces show that the two inputs agree outside \(t,t+2\).
+
+\smallskip
+Index zero, if chosen, can be replaced by index two in these
+necessary conditions without increasing the size. We may therefore
+count \(1,\ldots,L\) as mandatory when computing the lower bound.
+The remaining indices \(L+1,\ldots,h+1\) form two paths, one of
+each parity, with edges joining indices two apart. Each path with
+\(a\) vertices requires at least \(\lfloor a/2\rfloor\) choices,
+by its disjoint edges joining the first and second vertices, the
+third and fourth, and so on. Taking every second vertex on each
+path attains the bound and gives exactly \(S_r\). This set suffices
+by Theorem~\ref{thm:main}. For \(N=h+1-L\), the two path sizes
+are \(\lceil N/2\rceil,\lfloor N/2\rfloor\), giving the stated
+formula.
+\end{proof}
+
+\section{Adaptive reconstruction}
+
+\begin{lemma}\label{lem:sparse}
+For a partition of \(r\) into lengths \(j\) of multiplicities
+\(m_j\), the profile \eqref{eq:profile} can be recovered with
+\(O(\sqrt r)\) adaptive queries of \(b_t\). It is enough to
+have access to \(b_t\) for \(t\ge t_0\) to recover all lengths
+greater than \(t_0\) within the same bound, for any fixed \(t_0\).
+\end{lemma}
+\begin{proof}
+For \(r>0\) put \(a=\max\{t_0+1,\lceil\sqrt r\rceil\}\).
+Query from \(t_0\) through \(a+1\), using \(b_t=r\) for
+\(t\ge r\). Consecutive differences give
+\(c_j=\sum_{i\ge j}m_i\) for \(j>t_0\) through \(a+1\).
+A range \([l,u]\) of lengths above \(a\) contains
+\(c_l-c_{u+1}\) parts, obtainable with at most four queries.
+On each range \((2^k a,2^{k+1}a]\), \(k\ge0\), meeting
+\([1,r]\), bisect nonempty ranges until singletons are reached.
+
+The initial range has length \(2^ka\) and at most \(a/2^k\)
+parts. At depth \(j\) the number of nonempty nodes is bounded
+by \(\min(2^j,a/2^k)\). Summing to depth
+\(\lceil\log_2(2^ka)\rceil\) gives
+\(O((1+k)a/2^k)\): the geometric part ends at depth
+\(\lfloor\log_2(a/2^k)\rfloor\), leaving at most \(2k+2\)
+further levels. Each nonempty node costs a bounded number of
+queries including both children. The sum over \(k\) is \(O(a)\).
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:adaptive}]
+For each odd \(p\) use Lemma~\ref{lem:odd} to query the profile
+with the exponents \(16(n/p^{r_p})p^t\). Once we have the lengths,
+recover each occupied \(\delta_j\) by querying \(D_{j-1},D_{j+1}\).
+At most \(\sqrt{2r_p}\) lengths occur, by summing the distinct
+positive integers. This costs \(O(\sqrt{r_p})\) evaluations in all.
+
+At two, if \(r=r_2\le4\), use the fixed list of powers of two.
+Otherwise query \(U_1,U_2,U_3\). Lemma~\ref{lem:low} recovers
+the counts and sums through index three and the sign.
+Recover the remaining counts using Lemmas~\ref{lem:local} and
+\ref{lem:sparse} with \(t_0=4\). These uniqueness arguments are
+effective. One may enumerate the finite set of group types and
+block coefficients of the known order and retain those compatible
+with the data.
+
+For \(4\le s<r\), the profile now gives all exceptional indices
+\(s=j-1\) in Lemma~\ref{lem:profile}. Query \(U_s\) at each such
+index and at one index of each available parity in every intervening
+interval, including the end intervals. Each query gives \(Q_s\)
+by Lemma~\ref{lem:local}, hence \(W_s\) after removing the known
+odd factor and normalizing. This recovers the entire sequence by
+Lemma~\ref{lem:profile}. There are at most \(\sqrt{2r}\)
+exceptional indices. The classification step of
+Theorem~\ref{thm:main} completes the reconstruction.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:adaptive}]
+On a fixed group each trace takes at most \(81\) possible values.
+Indeed \(Q(k)\) has at most nine choices by Lemma~\ref{lem:basic}.
+For \(k=2l\ne0\) the sum in \eqref{eq:even} has radical \(A[l]\),
+and multiplication by \(\nu^l\Gamma^l\) preserves the set of
+eight possible phases. The other term \(ng(k)\) is fixed.
+Negative exponents merely conjugate, and the trace at zero is fixed.
+
+For an odd prime \(p\) take one cyclic factor of each length
+\(1,\ldots,d_p\) with \(d_p\) maximal subject to
+\(d_p(d_p+1)/2\le r_p\). Fill the remaining order by length-one
+factors. On each of the specified blocks independently choose a
+square or nonsquare coefficient, leaving all extra factors fixed.
+The diagonal sums at the successive valuations recover these
+\(d_p\) bits by the triangular products of Section~3.
+
+At two take one cyclic factor of each length
+\(3,5,\ldots,2d_2+1\), with \(d_2\) maximal subject to
+\(d_2(d_2+2)\le r_2\). Add length-one factors as before.
+Choose \(1\) or \(-1\) independently on each specified block.
+At the largest differing length \(j\) the diagonal sum at
+\(2^{j-2}\) distinguishes the two choices. Shorter factors
+are trivial there and longer factors are common and nonzero,
+since length \(j-1\) is absent. The two phases at length \(j\)
+differ as in the proof of Theorem~\ref{thm:lower}.
+
+Isometries preserve the primary parts. With sign fixed this
+constructs \(2^{\sum_p d_p}\) inputs on one group, so a decision
+tree of branching at most \(81\) must have depth at least
+\(\sum_p d_p/\log_2 81\). Here \(d_p\) has order
+\(\sqrt{r_p}\) at odd primes and \(d_2+1\) has order
+\(1+\sqrt{r_2}\). There is always at least one test needed to
+recover the sign. This proves the uniform lower bound.
+\end{proof}
+
+\section*{Acknowledgment}
+I asked for the investigation of public problems with substantial
+prior work, a comparison with the closest results and independent
+checks of the proofs. Astra, an AI assistant from OpenAI, selected
+the Turaev--Vainerman conjecture, derived the reconstruction and
+testing bounds, checked the proof and examples in a separate review,
+and wrote the manuscript and verification code.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BJ}
+T.~Basak and R.~Johnson,
+Indicators of Tambara--Yamagami categories and Gauss sums,
+\emph{Algebra Number Theory} \textbf{9} (2015), no.~8,
+\href{https://doi.org/10.2140/ant.2015.9.1793}{doi:10.2140/ant.2015.9.1793}.
+\ax{1405.7950}.
+
+\bibitem{KK}
+A.~Kawauchi and S.~Kojima,
+Algebraic classification of linking pairings on \(3\)-manifolds,
+\emph{Math. Ann.} \textbf{253} (1980), 29--42.
+
+\bibitem{TY}
+D.~Tambara and S.~Yamagami,
+Tensor categories with fusion rules of self-duality for finite
+abelian groups, \emph{J. Algebra} \textbf{209} (1998), 692--707.
+
+\bibitem{Tur}
+V.~G.~Turaev, \emph{Quantum Invariants of Knots and 3-Manifolds},
+3rd ed., De Gruyter Studies in Mathematics 18, De Gruyter, 2016.
+
+\bibitem{TVa}
+V.~Turaev and L.~Vainerman,
+The Tambara--Yamagami categories and \(3\)-manifold invariants,
+\emph{Enseign. Math.} (2) \textbf{58} (2012), 131--146.
+\ax{1009.1798}.
+
+\bibitem{TVi}
+V.~Turaev and A.~Virelizier,
+On two approaches to \(3\)-dimensional TQFTs,
+\ax{1006.3501}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+Order 64: all 16 weighted moments agree. U(2) = 1008 and 528.
+n=    1  presentations with sign=    2  reference data=    2
+n=    4  presentations with sign=   10  reference data=    8
+n=    8  presentations with sign=   18  reference data=   12
+n=   16  presentations with sign=   50  reference data=   32
+n=   32  presentations with sign=   90  reference data=   44
+n=   64  presentations with sign=  210  reference data=   94
+n=  128  presentations with sign=  378  reference data=  134
+n=  256  presentations with sign=  782  reference data=  256
+n=  512  presentations with sign= 1390  reference data=  368
+n= 1024  presentations with sign= 2662  reference data=  638
+n= 2048  presentations with sign= 4638  reference data=  910
+n= 6561  presentations with sign=  370  reference data=  200
+n=15625  presentations with sign=  130  reference data=   80
+Orders: 150   signed presentations: 23256   reference data: 8296
+Direct three-family tests for orders 1 to 128 passed.
+All fixed lists matched the reference partitions after reduction.
